@@ -30,6 +30,22 @@ public class SimplePaint extends View {
     Paint currentPaint;
     Path currentPath;
     int currentStroke = 20;
+    String modoTraco = "tracoLivre";
+    public static final String TRACOLIVRE = "tracoLivre";
+    public static final String TRACOCIRCULO = "tracoCirculo";
+    public static final String TRACOQUADRADO = "tracoQuadrado";
+
+
+    public void mudaTracoCirculo(){
+        modoTraco = TRACOCIRCULO;
+    }
+    public void mudaTracoQuadrado(){
+        modoTraco = TRACOQUADRADO;
+    }
+    public void mudaTracoLivre(){
+        modoTraco = TRACOLIVRE;
+    }
+
     public SimplePaint(Context context, @Nullable AttributeSet attrs) {
         super(context, attrs);
         mPaintList = new ArrayList<>();
@@ -42,6 +58,8 @@ public class SimplePaint extends View {
 
     }
     int currentColor = Color.BLACK;
+
+
     public void mudarCor(int color){
         currentColor = color;
     }
@@ -52,6 +70,8 @@ public class SimplePaint extends View {
         p.setStrokeWidth(currentStroke);
         p.setColor(currentColor);
         p.setAntiAlias(true);
+
+
 
         return p;
     }
@@ -73,18 +93,31 @@ public class SimplePaint extends View {
         ly = event.getY();
         switch (event.getAction()){
             case (MotionEvent.ACTION_DOWN):
-                currentPath = new Path();
-                currentPaint = createPaint();
-                currentPath.moveTo(lx,ly);
-                currentPath.lineTo(lx, ly);
-                mPathList.add(currentPath);
-                mPaintList.add(currentPaint);
+                currentPath.moveTo(event.getX(),event.getY());
+                //currentPath = new Path();
+                //currentPaint = createPaint();
+                //currentPath.moveTo(lx,ly);
+                //currentPath.lineTo(lx, ly);
+                //mPathList.add(currentPath);
+                //mPaintList.add(currentPaint);
                 break;
             case (MotionEvent.ACTION_MOVE):
-                currentPath.lineTo(lx,ly);
+                if (modoTraco.equals(TRACOLIVRE)){
+                    currentPath.lineTo(event.getX(),event.getY());
+                }
+                if (modoTraco.equals(TRACOCIRCULO)){
+                    Double f = (double) ((event.getX()- lx)*(event.getX()-lx));
+                    Double raio = Math.sqrt(f);
+                    currentPath.reset();
+                    currentPath.addCircle(lx, ly, raio.floatValue(), Path.Direction.CCW);
+                }
+                if(modoTraco.equals(TRACOQUADRADO)){
+
+                }
                 break;
             case (MotionEvent.ACTION_UP):
                 currentPath.lineTo(lx,ly);
+
                 break;
             default:
                 break;

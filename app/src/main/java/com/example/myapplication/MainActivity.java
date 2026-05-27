@@ -7,6 +7,7 @@ import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
+import android.widget.ImageButton;
 import android.widget.SeekBar;
 
 import androidx.activity.EdgeToEdge;
@@ -26,6 +27,7 @@ public class MainActivity extends AppCompatActivity {
     Button button1;
     Button button2;
     Button button3;
+    ImageButton imageButton;
 
     public void mudaCor(ColorEnvelope envelope){
         simplePaint.mudarCor(envelope.getColor());
@@ -41,11 +43,16 @@ public class MainActivity extends AppCompatActivity {
         button1 = findViewById(R.id.button1);
         button2 = findViewById(R.id.button2);
         button3 = findViewById(R.id.button3);
-
+        imageButton = findViewById(R.id.imageButton);
 
         button1.setOnClickListener(v -> {
-
+            simplePaint.mudaTracoLivre();
         });
+
+        imageButton.setOnClickListener(v -> {
+            simplePaint.mudaTracoCirculo();
+        });
+
         button3.setOnClickListener(v -> {
             new ColorPickerDialog.Builder(this)
                     .setTitle("Selecione a cor do desenho")
