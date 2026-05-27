@@ -48,7 +48,9 @@ public class MainActivity extends AppCompatActivity {
         button1.setOnClickListener(v -> {
             simplePaint.mudaTracoLivre();
         });
-
+        button2.setOnClickListener(view -> {
+            simplePaint.mudaTracoQuadrado();
+        });
         imageButton.setOnClickListener(v -> {
             simplePaint.mudaTracoCirculo();
         });

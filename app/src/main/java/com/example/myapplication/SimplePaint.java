@@ -30,6 +30,8 @@ public class SimplePaint extends View {
     Paint currentPaint;
     Path currentPath;
     int currentStroke = 20;
+    float x0,y0;
+
     String modoTraco = "tracoLivre";
     public static final String TRACOLIVRE = "tracoLivre";
     public static final String TRACOCIRCULO = "tracoCirculo";
@@ -71,8 +73,6 @@ public class SimplePaint extends View {
         p.setColor(currentColor);
         p.setAntiAlias(true);
 
-
-
         return p;
     }
 
@@ -91,32 +91,42 @@ public class SimplePaint extends View {
         float ly, lx;
         lx = event.getX();
         ly = event.getY();
+
+
         switch (event.getAction()){
             case (MotionEvent.ACTION_DOWN):
-                currentPath.moveTo(event.getX(),event.getY());
-                //currentPath = new Path();
-                //currentPaint = createPaint();
-                //currentPath.moveTo(lx,ly);
-                //currentPath.lineTo(lx, ly);
-                //mPathList.add(currentPath);
-                //mPaintList.add(currentPaint);
+                currentPath = new Path();
+                currentPaint = createPaint();
+                x0 = lx;
+                y0 = ly;
+                currentPath.moveTo(lx,ly);
+
+                mPathList.add(currentPath);
+                mPaintList.add(currentPaint);
                 break;
             case (MotionEvent.ACTION_MOVE):
                 if (modoTraco.equals(TRACOLIVRE)){
-                    currentPath.lineTo(event.getX(),event.getY());
+                    currentPath.lineTo(lx,ly);
                 }
                 if (modoTraco.equals(TRACOCIRCULO)){
-                    Double f = (double) ((event.getX()- lx)*(event.getX()-lx));
+
+                    Double f = (double) ((lx-x0)*(ly-y0));
                     Double raio = Math.sqrt(f);
                     currentPath.reset();
                     currentPath.addCircle(lx, ly, raio.floatValue(), Path.Direction.CCW);
                 }
-                if(modoTraco.equals(TRACOQUADRADO)){
+                if (modoTraco.equals(TRACOQUADRADO)){
+                    float f = Math.max(Math.abs(lx-x0), Math.abs(ly-y0));
+                    currentPath.reset();
 
+                    currentPath.addRect(x0,y0,x0 + f,y0 + f,Path.Direction.CCW);
                 }
                 break;
             case (MotionEvent.ACTION_UP):
-                currentPath.lineTo(lx,ly);
+                if(modoTraco.equals(TRACOLIVRE)){
+                    currentPath.lineTo(lx,ly);
+                }
+
 
                 break;
             default:
