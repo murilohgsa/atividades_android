@@ -1,0 +1,95 @@
+package com.example.myapplication;
+
+
+
+import android.content.Context;
+import android.content.DialogInterface;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.util.AttributeSet;
+import android.view.MotionEvent;
+import android.view.View;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+
+import com.skydoves.colorpickerview.ColorEnvelope;
+import com.skydoves.colorpickerview.ColorPickerDialog;
+import com.skydoves.colorpickerview.listeners.ColorEnvelopeListener;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class SimplePaint extends View {
+
+
+    List<Paint> mPaintList;
+    List<Path> mPathList;
+    Paint currentPaint;
+    Path currentPath;
+    int currentStroke = 20;
+    public SimplePaint(Context context, @Nullable AttributeSet attrs) {
+        super(context, attrs);
+        mPaintList = new ArrayList<>();
+        mPathList = new ArrayList<>();
+
+    }
+
+    public void setStrokeWidth(int width){
+        currentStroke = width;
+
+    }
+    int currentColor = Color.BLACK;
+    public void mudarCor(int color){
+        currentColor = color;
+    }
+    private Paint createPaint(){
+        //configurando paint
+        Paint p = new Paint();
+        p.setStyle(Paint.Style.STROKE);
+        p.setStrokeWidth(currentStroke);
+        p.setColor(currentColor);
+        p.setAntiAlias(true);
+
+        return p;
+    }
+
+
+    @Override
+    protected void onDraw(@NonNull Canvas canvas) {
+        super.onDraw(canvas);
+        for (int i = 0; i< mPathList.size(); i++){
+            canvas.drawPath(mPathList.get(i),mPaintList.get(i));
+        }
+    }
+
+
+    @Override
+    public boolean onTouchEvent(MotionEvent event) {
+        float ly, lx;
+        lx = event.getX();
+        ly = event.getY();
+        switch (event.getAction()){
+            case (MotionEvent.ACTION_DOWN):
+                currentPath = new Path();
+                currentPaint = createPaint();
+                currentPath.moveTo(lx,ly);
+                currentPath.lineTo(lx, ly);
+                mPathList.add(currentPath);
+                mPaintList.add(currentPaint);
+                break;
+            case (MotionEvent.ACTION_MOVE):
+                currentPath.lineTo(lx,ly);
+                break;
+            case (MotionEvent.ACTION_UP):
+                currentPath.lineTo(lx,ly);
+                break;
+            default:
+                break;
+        }
+        invalidate();
+        return true;
+    }
+}
