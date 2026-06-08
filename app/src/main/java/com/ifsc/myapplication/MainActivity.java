@@ -4,6 +4,7 @@ import android.os.Bundle;
 import android.util.Log;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -16,47 +17,38 @@ import androidx.core.view.WindowInsetsCompat;
 import java.util.Random;
 
 public class MainActivity extends AppCompatActivity {
-    Button button;
+    Button buttonAvancar, buttonVoltar;
     TextView textView;
+    ImageView ImageView;
 
-    EditText edTextMin, edTextMax;
+    int imagem[] = new int[]{R.drawable.gardem, R.drawable.happy, R.drawable.patinho,R.drawable.porquinho};
 
-    int i = 0;
+    int posicao;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
-        button = findViewById(R.id.button2);
-        textView = findViewById(R.id.textView);
-        edTextMin = findViewById(R.id.edTextMin);
-        edTextMax = findViewById(R.id.edTextMax);
 
-        button.setOnClickListener(v -> {
-            i++;
-            textView.setText(Integer.toString(i));
-            String strEdMin = edTextMin.getText().toString();
-            String strEdMax = edTextMax.getText().toString();
+        buttonAvancar = findViewById(R.id.button4);
+        buttonVoltar = findViewById(R.id.button3);
+        ImageView = findViewById(R.id.imageView);
 
-            if(strEdMin.isEmpty()){
-                edTextMin.setError("Informe o valor máximo");
-                edTextMin.requestFocus();
-                return;
-            };
-            if(strEdMax.isEmpty()){
-                edTextMax.setError("Informe o valor máximo");
-                edTextMax.requestFocus();
-                return;
+        buttonAvancar.setOnClickListener(v -> {
+            posicao++;
+            if(posicao>=imagem.length){
+                posicao=0;
             }
-            int min, max;
+            ImageView.setImageResource(imagem[posicao]);
 
-            min = Integer.parseInt(strEdMin);
-            max = Integer.parseInt(strEdMax);
-
-            Random random = new Random();
-
-            textView.setText(Integer.toString(random.nextInt(max-min+1)));
+        });
+        buttonVoltar.setOnClickListener(v -> {
+            posicao--;
+            if(posicao<0){
+                posicao = imagem.length - 1;
+            }
+            ImageView.setImageResource(imagem[posicao]);
         });
 
     }
