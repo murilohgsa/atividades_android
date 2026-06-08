@@ -1,5 +1,6 @@
 package com.ifsc.myapplication;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.widget.Button;
@@ -32,6 +33,12 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v,insets) ->{
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left,systemBars.top,systemBars.right,systemBars.bottom);
+            return insets;
+        });
+
         button = findViewById(R.id.button);
         edpeso = findViewById(R.id.edPeso);
         ImageView = findViewById(R.id.imageView);
@@ -39,43 +46,51 @@ public class MainActivity extends AppCompatActivity {
         textView = findViewById(R.id.textView);
 
         button.setOnClickListener(v -> {
-            String strPeso = edpeso.getText().toString().trim();
-            String strAlt = edalt.getText().toString().trim();
-            if(strPeso.isEmpty()){
-                edalt.setError("Informe o peso");
-                edalt.requestFocus();
-                return;
-            }
+            String strPeso1 = edpeso.getText().toString();
+            String strAltura = edalt.getText().toString();
 
-            if (strAlt.isEmpty()){
-                edpeso.setError("Informe a altura");
+            if (strPeso1.isEmpty()){
+                edpeso.setError("Informe um peso");
                 edpeso.requestFocus();
                 return;
             }
 
-            Double peso = Double.parseDouble(edpeso.getText().toString());
-            Double altura = Double.parseDouble(edalt.getText().toString());
+            if(strAltura.isEmpty()){
+                edalt.setError("Informe uma altura");
+                edalt.requestFocus();
+                return;
+            }
+
+            Double peso = Double.parseDouble(strPeso1);
+            Double altura = Double.parseDouble(strAltura);
             double imc = peso/(altura*altura);
             textView.setText(String.format("IMC: %.2f", imc));
 
+            int imagemSelecionada = imagem[0];
             if(imc < 18.5){
-                ImageView.setImageResource(imagem[0]);
+                imagemSelecionada = imagem[0];
             }else if(imc <= 24.9){
-                ImageView.setImageResource(imagem[1]);
+                imagemSelecionada = imagem[1];
             }else if(imc <= 29.9){
-                ImageView.setImageResource(imagem[5]);
+                imagemSelecionada = imagem[5];
             } else if (imc <= 34.9){
-                ImageView.setImageResource(imagem[3]);
+                imagemSelecionada = imagem[3];
             } else if (imc <= 39.9) {
-                ImageView.setImageResource(imagem[4]);
+                imagemSelecionada = imagem[4];
             } else if (imc > 40) {
-                ImageView.setImageResource(imagem[2]);
+                imagemSelecionada = imagem[2];
             }else{
                 textView.setText("Algo deu errado!");
             }
 
+            Intent i = new Intent(getApplicationContext(), MainActivity2.class);
+            i.putExtra("pesoUsr", peso);
+            i.putExtra("alturaUsr", altura);
+            i.putExtra("imagemUsr", imagemSelecionada);
+            startActivity(i);
 
         });
+
 
     }
 }
