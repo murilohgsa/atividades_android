@@ -1,6 +1,7 @@
 package com.example.myapplication;
 
 import android.Manifest;
+import android.annotation.SuppressLint;
 import android.content.pm.PackageManager;
 import android.icu.text.CaseMap;
 import android.location.Location;
@@ -25,6 +26,8 @@ public class MainActivity extends AppCompatActivity {
     LocationManager locationManager;
     TextView textView;
     MapView mapView;
+    Marker marcadorPosicaoAtual;
+    @SuppressLint("ServiceCast")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -32,36 +35,49 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
         textView = findViewById(R.id.textView1);
         mapView = findViewById(R.id.map);
+
         Configuration.getInstance().setUserAgentValue(getPackageName());
 
         mapView.setTileSource(TileSourceFactory.MAPNIK);
-        mapView.setMultiTouchControls(true);
 
         //checagem de permissão
         checkLocationPermission();
+
         //configuração do location manager
         locationManager = (LocationManager) getSystemService(LOCATION_SERVICE);
         locationManager.requestLocationUpdates(LocationManager.GPS_PROVIDER, 0, 0, location -> {
-            textView.setText("Latitude: " + location.getLatitude() + "\nLongitude: " + location.getLongitude());
+            textView.setText("Latitude: " + location.getLatitude() + "\nLongitude: " + location.getLongitude() + "\nAltitude: " + location.getAltitude() + "\nVelocidade: " + location.getSpeed());
 
-            mapView.setMultiTouchControls(true);
-            mapView.getController().setZoom(15.0);
-            double latitude = location.getLatitude();
-            double longitude = location.getLongitude();
-            GeoPoint userLocation = new GeoPoint(latitude, longitude);
-            mapView.getController().setCenter(userLocation);
-            mapView.getController().setZoom(18.0);
-            mapView.getController().animateTo(userLocation);
-            Marker marker = new Marker(mapView);
-            marker.setPosition(userLocation);
-            marker.setTitle("Você está aqui");
-            mapView.getOverlays().add(marker);
+            mapinit();
+            showLocationOnMap(location);
         });
         //configurar exibição do mapinha no map View
 
 
     }
+    public void mapinit(){
+        mapView.setMultiTouchControls(true);
+        mapView.getController().setZoom(16.0);
+    }
 
+    public void showLocationOnMap(Location location){
+        double latitude = location.getLatitude();
+        double longitude = location.getLongitude();
+        GeoPoint mLocalizacao = new GeoPoint(latitude,longitude);
+        mapView.getController().setCenter(mLocalizacao);
+        //Adiciona um overlay para mostrar localização atual(marker)
+        if (marcadorPosicaoAtual == null){
+            marcadorPosicaoAtual = new Marker(mapView);
+        }
+
+        marcadorPosicaoAtual.setPosition(mLocalizacao);
+        marcadorPosicaoAtual.setTitle("Minha localização");
+        //mapView.getOverlays().clear();
+        mapView.getOverlays().add(marcadorPosicaoAtual);
+
+
+
+    }
     //onRequestPermissionsResult é chamado quando o usuário responde à solicitação de permissão.
     @Override
     public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults){
