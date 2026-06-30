@@ -86,7 +86,7 @@ public class MainActivity extends AppCompatActivity {
             if(grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED){
                 //Permissao concedida.
             }else{
-                //Permissao negada
+                //Permissao negada.
             }
         }
     }
