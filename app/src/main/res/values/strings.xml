@@ -1,0 +1,60 @@
+<resources>
+    <string name="app_name" translatable="false">ProjetoLayout</string>
+
+    <string name="label_nome" translatable="false">Nome</string>
+    <string name="hint_nome" translatable="false">Informe seu nome</string>
+
+    <string name="label_endereco" translatable="false">Endereço</string>
+    <string name="hint_endereco" translatable="false">Informe seu endereço</string>
+
+    <string name="label_cidade" translatable="false">Cidade</string>
+    <string name="hint_cidade" translatable="false">Informe seu cidade</string>
+
+    <string name="label_email" translatable="false">Email</string>
+    <string name="hint_email" translatable="false">Informe seu email</string>
+
+    <string name="label_telefone" translatable="false">Telefone</string>
+    <string name="hint_telefone" translatable="false">Informe seu telefone</string>
+
+    <string name="label_estado" translatable="false">Estado</string>
+    <string-array name="estados">
+        <item>Estado</item>
+        <item>Acre (AC)</item>
+        <item>Alagoas (AL)</item>
+        <item>Amapá (AP)</item>
+        <item>Amazonas (AM)</item>
+        <item>Bahia (BA)</item>
+        <item>Ceará (CE)</item>
+        <item>Distrito Federal (DF)</item>
+        <item>Espírito Santo (ES)</item>
+        <item>Goiás (GO)</item>
+        <item>Maranhão (MA)</item>
+        <item>Mato Grosso (MT)</item>
+        <item>Mato Grosso do Sul (MS)</item>
+        <item>Minas Gerais (MG)</item>
+        <item>Pará (PA)</item>
+        <item>Paraíba (PB)</item>
+        <item>Paraná (PR)</item>
+        <item>Pernambuco (PE)</item>
+        <item>Piauí (PI)</item>
+        <item>Rio de Janeiro (RJ)</item>
+        <item>Rio Grande do Norte (RN)</item>
+        <item>Rio Grande do Sul (RS)</item>
+        <item>Rondônia (RO)</item>
+        <item>Roraima (RR)</item>
+        <item>Santa Catarina (SC)</item>
+        <item>São Paulo (SP)</item>
+        <item>Sergipe (SE)</item>
+        <item>Tocantins (TO)</item>
+    </string-array>
+
+    <string name="label_cep" translatable="false">Cep</string>
+    <string name="hint_cep" translatable="false">Informe seu cep</string>
+
+    <string name="label_aniversario" translatable="false">Aniversário</string>
+    <string name="hint_aniversario" translatable="false">Informe a data</string>
+
+    <string name="calendario" translatable="false">Calendário</string>
+
+
+</resources>
