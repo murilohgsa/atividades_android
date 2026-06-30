@@ -1,20 +1,12 @@
 package com.example.myapplication;
 
-import static java.security.AccessController.getContext;
-
 import android.content.DialogInterface;
-import android.graphics.Color;
 import android.os.Bundle;
-import android.view.View;
 import android.widget.Button;
 import android.widget.ImageButton;
 import android.widget.SeekBar;
 
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 import com.skydoves.colorpickerview.ColorEnvelope;
 import com.skydoves.colorpickerview.ColorPickerDialog;
@@ -24,9 +16,9 @@ public class MainActivity extends AppCompatActivity {
 
     SimplePaint simplePaint;
     SeekBar seekBar;
-    Button button1;
-    Button button2;
-    Button button3;
+    ImageButton button1;
+    ImageButton button2;
+    ImageButton button3;
     ImageButton imageButton;
 
     public void mudaCor(ColorEnvelope envelope){
@@ -40,10 +32,10 @@ public class MainActivity extends AppCompatActivity {
 
         simplePaint = findViewById(R.id.simplePaint);
         seekBar = findViewById(R.id.barra);
-        button1 = findViewById(R.id.button1);
-        button2 = findViewById(R.id.button2);
-        button3 = findViewById(R.id.button3);
-        imageButton = findViewById(R.id.imageButton);
+        button1 = findViewById(R.id.imageButton1);
+        button2 = findViewById(R.id.imageButton2);
+        button3 = findViewById(R.id.imageButton4);
+        imageButton = findViewById(R.id.imageButton3);
 
         button1.setOnClickListener(v -> {
             simplePaint.mudaTracoLivre();

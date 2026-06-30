@@ -65,7 +65,7 @@ public class SimplePaint extends View {
     public void mudarCor(int color){
         currentColor = color;
     }
-    private Paint createPaint(){
+    private Paint criarPaint(){
         //configurando paint
         Paint p = new Paint();
         p.setStyle(Paint.Style.STROKE);
@@ -96,7 +96,7 @@ public class SimplePaint extends View {
         switch (event.getAction()){
             case (MotionEvent.ACTION_DOWN):
                 currentPath = new Path();
-                currentPaint = createPaint();
+                currentPaint = criarPaint();
                 x0 = lx;
                 y0 = ly;
                 currentPath.moveTo(lx,ly);
